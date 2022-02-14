@@ -11,24 +11,24 @@ Zahájí BLE vyhledávání (scan) podporovaných zařízení po dobu 5 sekund. 
 Vrací true, pokud nalezne tiskárnu; false, pokud žádnou tiskárnu nenalezne.
 
 `int tpScan(char *szName, int iSeconds)`  
-Initializes a BLE scan for the named device for a duration of iSeconds.  
-Returns true for success, false for failure.
+Zahájí BLE vyhledávání (scan) vyjmenovaného zařízení po dobu iSeconds.  
+Vrací true, pokud nalezne tiskárnu; false, pokud žádnou tiskárnu nenalezne.
 
 `int tpConnect(void)`  
-After a successful scan, this starts a BLE connection to the printer. While connected, other computers cannot interact with the printer. The information gathered during the scan (BLE MAC address) is kept internally and can be used to repeatedly connect/disconnect to the same printer if desired until a new scan is done.  
-Returns true for success, false for failure.
-
+Po úspěšném vyhledávání, toto zahájí BLE připojení k tiskárně. Když je připojeno, ostatní počítače nemohou spolupracovat s tiskárnou. Informace získané během prohledávání (BLE MAC adresa) jsou uchovány interně a mohou být použity k opakovanému připojení / odpojení ke stejné tiskárně pokud je potřeba, než je provedeno další vyhledávání.  
+Vrací true, pokud je úspěšný; false, pokud se nelze spojit.
 
 `void tpDisconnect(void)`  
-Disconnects the current BLE connection. If not connected, this is ignored.
+Ukončí aktuální BLE spojení. Pokud není připojeno, je tento příkaz ignorován.
 
 `int tpIsConnected(void)`  
-Returns true if currently connected to a printer, false if not.
+Vrací true, pokud je aktuálně připojeno k tiskárně; false, pokud není.
 
 `void tpSetWriteMode(uint8_t bWriteMode)`  
-Bluetooth Low Energy data transfer allows for writing data "withResponse" and without. The difference is that withResponse will take much longer because the sender has to wait for acknowledgement of each packet transmitted. Some printers can handle receiving data as fast as you can send it and others cannot. The default value is set to enable writes withResponse. You can pass it the values MODE_WITH_RESPONSE or MODE_WITHOUT_RESPONSE to control this behavior.
+Data přenášená pomocí Bluetooth Low Energy mohou být odesílána s čekáním na potvrzení přijetí (withResponse), nebo bez čekání (withoutResponse). Rozdíl je v tom, že přenos s potvrzováním trvá mnohem déle, protože odesílatel musí čekat na potvrzení každého odeslaného paketu. Některé tiskárny umožňují zpracovávat data tak rychle, jak jsou odesílána a některé ne. Výchozí hodnota je zápis "withResponse". Můžete zadat hodnoty MODE_WITH_RESPONSE nebo MODE_WITHOUT_RESPONSE pro ovládání tohoto chování.
 
 `void tpSetBackBuffer(uint8_t *pBuffer, int iWidth, int iHeight)`  
+Pro vytváření a tisk grafiky, je nutné, definovat prostor v RAM, kde se bude ukládat obrázek před jeho odesláním do tiskárny. Jelikož tiskárna používá 1 bit na pixel, množství paměti není příliš veliké. Tiskárny se šířkou 57 mm mají maximální šířku 384 pixelů, tiskárny se šířkou 80 mm mají maximálně 576 pixelů. Ty se převedou na 48, respektive 72 bajtů. Práce se čtvercovým obrázkem 384x384 pixelů vyžaduje 48x384 = 18432 bajtů RAM. Použijte tuto funkci, aby jste předali buffer, který jste alokovali, aby jste umožnili tisk grafiky. Jelikož poskytujete ukazatel, můžete alokovat tento bufer jak staticky, tak dinamicky. Z pohledu použití knihovny není potřebné vědět tyto informace, ale pokud potřebujete přímý přístup k pixelu. Interně jsou uložené horizontálně s nejvýznamějším bitem (MSB - 0x80) vlevo.
 To generate and print graphics, it's necessary to define an area of RAM to hold onto the image before sending it to the printer. Since the printer uses 1 bit per pixel, the amount of memory isn't very large. 57mm printers have a maximum width of 384 pixels and for 80mm printers, it's 576 pixels. This translates into 48 and 72 bytes respectively. To work on a square image of 384x384 pixels requires 48x384 = 18432 bytes of RAM. Use this function to pass a buffer you allocate to facilitate printing graphics. Since you provide the pointer, you can allocate this buffer statically or dynamically. This isn't necessary to know to use this library, but if you want direct access to the pixels, they are laid out internally in a horizontal orientation with the MSB (0x80) on the left. For example, if pixels (0,0),(1,0) and (4,0) (3 pixels on scanline 0) are set, the byte value at offset 0 will be 0xc8.
 
 `void tpSetFont(int iFont, int iUnderline, int iDoubleWide, int iDoubleTall, int iEmphasized)`  
