@@ -28,17 +28,16 @@ Vrací true, pokud je aktuálně připojeno k tiskárně; false, pokud není.
 Data přenášená pomocí Bluetooth Low Energy mohou být odesílána s čekáním na potvrzení přijetí (withResponse), nebo bez čekání (withoutResponse). Rozdíl je v tom, že přenos s potvrzováním trvá mnohem déle, protože odesílatel musí čekat na potvrzení každého odeslaného paketu. Některé tiskárny umožňují zpracovávat data tak rychle, jak jsou odesílána a některé ne. Výchozí hodnota je zápis "withResponse". Můžete zadat hodnoty MODE_WITH_RESPONSE nebo MODE_WITHOUT_RESPONSE pro ovládání tohoto chování.
 
 `void tpSetBackBuffer(uint8_t *pBuffer, int iWidth, int iHeight)`  
-Pro vytváření a tisk grafiky, je nutné, definovat prostor v RAM, kde se bude ukládat obrázek před jeho odesláním do tiskárny. Jelikož tiskárna používá 1 bit na pixel, množství paměti není příliš veliké. Tiskárny se šířkou 57 mm mají maximální šířku 384 pixelů, tiskárny se šířkou 80 mm mají maximálně 576 pixelů. Ty se převedou na 48, respektive 72 bajtů. Práce se čtvercovým obrázkem 384x384 pixelů vyžaduje 48x384 = 18432 bajtů RAM. Použijte tuto funkci, aby jste předali buffer, který jste alokovali, aby jste umožnili tisk grafiky. Jelikož poskytujete ukazatel, můžete alokovat tento bufer jak staticky, tak dinamicky. Z pohledu použití knihovny není potřebné vědět tyto informace, ale pokud potřebujete přímý přístup k pixelu. Interně jsou uložené horizontálně s nejvýznamějším bitem (MSB - 0x80) vlevo.
-To generate and print graphics, it's necessary to define an area of RAM to hold onto the image before sending it to the printer. Since the printer uses 1 bit per pixel, the amount of memory isn't very large. 57mm printers have a maximum width of 384 pixels and for 80mm printers, it's 576 pixels. This translates into 48 and 72 bytes respectively. To work on a square image of 384x384 pixels requires 48x384 = 18432 bytes of RAM. Use this function to pass a buffer you allocate to facilitate printing graphics. Since you provide the pointer, you can allocate this buffer statically or dynamically. This isn't necessary to know to use this library, but if you want direct access to the pixels, they are laid out internally in a horizontal orientation with the MSB (0x80) on the left. For example, if pixels (0,0),(1,0) and (4,0) (3 pixels on scanline 0) are set, the byte value at offset 0 will be 0xc8.
+Pro vytváření a tisk grafiky, je nutné, definovat prostor v RAM, kde se bude ukládat obrázek před jeho odesláním do tiskárny. Jelikož tiskárna používá 1 bit na pixel, množství paměti není příliš veliké. Tiskárny se šířkou 57 mm mají maximální šířku 384 pixelů, tiskárny se šířkou 80 mm mají maximálně 576 pixelů. Ty se převedou na 48, respektive 72 bajtů. Práce se čtvercovým obrázkem 384x384 pixelů vyžaduje 48x384 = 18432 bajtů RAM. Použijte tuto funkci, aby jste předali buffer, který jste alokovali, aby jste umožnili tisk grafiky. Jelikož poskytujete ukazatel, můžete alokovat tento bufer jak staticky, tak dinamicky. Z pohledu použití knihovny není potřebné vědět tyto informace, ale pokud potřebujete přímý přístup k pixelu. Interně jsou uložené horizontálně s nejvýznamějším bitem (MSB - 0x80) vlevo. Například, pokud máme pixely (0,0),(1,0) a (4,0) (3 pixely na řádce 0) jsou nastaveny, hodnota bajtu na pozici 0 bude 0xC8.
 
 `void tpSetFont(int iFont, int iUnderline, int iDoubleWide, int iDoubleTall, int iEmphasized)`  
-For printers which support ASCII text printing, this allows you to set the text size and attributes. iFont can be one of FONT_12x24 or FONT_9x17.
+Pro tiskárny, které podporují tisk ASCII textu, tímto příkazem můžete nastavit velikost textu a jeho atributy. iFont může být buď FONT_12x24 nebo FONT_9x17.
 
 `void tpQRCode(char *string)`  
-Print a 2D (QR) code from the given zero-terminated ASCII string. Not all printers support barcode printing. The text alignment setting will affect the position the barcode is printed on the paper.
+Tisk dvourozměrného (QR) kódu ze zadaného (nulou ukončeného) řetězce. Ne všechny tiskárny podporují tisk čárových kódů. Zarovnávání textu ovlivňuje polohu kódu na papíře.
 
 `void tp1DBarcode(int iType, int iHeight, char *szData, int iTextPos)`  
-Print a 1D barcode. Not all printers support barcode printing and even if supported, not all code types are supported on all printers. The human readable text encoded in the barcode can be printed above, below, both or not at all. Not all printers support all of these options. The iType specifies the barcode type. It can be one of:  
+Tisk jednorozměrného čárového kódu. Ne všechny tiskárny podporují tisk čárových kódů, a ty které jej podporují nemusí podporovat všechny typy. Čitelný text obsahu čárového kódu může být vytištěn pod kód, nad kód, obojí, nebo vůbec. Ne všechny tiskárny podporují všechny možnosti. Parametr iType specifikuje typ čárového kódu. Může se jednat o tyto typy:  
 BARCODE_UPCA  
 BARCODE_UPCE  
 BARCODE_EAN13  
@@ -55,7 +54,7 @@ BARCODE_GS1_DATABAR_LIMITED
 BARCODE_GS1_DATABAR_EXPANDED  
 BARCODE_CODE128_AUTO  
 
-The height is the the number of pixels tall the barcode is printed. szData points to a zero-terminated ASCII string containing the barcode to print and finally iTextPos can be one of BARCODE_TEXT_NONE, BARCODE_TEXT_ABOVE, BARCODE_TEXT_BELOW, BARCODE_TEXT_BOTH.
+Výška iHeight je počet pixelů, které má kód na výšku. szData ukazuje na nulou zakončený ASCII řetězec, obsahující data k vytištění a nakonec iTextPos může být: BARCODE_TEXT_NONE, BARCODE_TEXT_ABOVE, BARCODE_TEXT_BELOW, BARCODE_TEXT_BOTH.
 
 `void tpAlign(uint8_t ucAlignment)`  
 Set the text and barcode alignment. Valid values are ALIGN_LEFT, ALIGN_CENTER, and ALIGN_RIGHT. This is only supported on printers that support text and barcode mode (e.g. the cat printer does not).
