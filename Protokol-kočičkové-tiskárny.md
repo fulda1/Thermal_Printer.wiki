@@ -1,4 +1,4 @@
-# The "cat" printer protocol
+# Protokol používaný tiskárnou "kočičkou"
 
 Obecně tiskárna používá Little endian řazení bajtů. To znamená:
 * Šestnáctibitová čísla se odesílají nejprve `% 256` a potom `/ 256` část (méně významná část jde první.
