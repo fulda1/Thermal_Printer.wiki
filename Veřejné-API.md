@@ -57,21 +57,21 @@ BARCODE_CODE128_AUTO
 Výška iHeight je počet pixelů, které má kód na výšku. szData ukazuje na nulou zakončený ASCII řetězec, obsahující data k vytištění a nakonec iTextPos může být: BARCODE_TEXT_NONE, BARCODE_TEXT_ABOVE, BARCODE_TEXT_BELOW, BARCODE_TEXT_BOTH.
 
 `void tpAlign(uint8_t ucAlignment)`  
-Set the text and barcode alignment. Valid values are ALIGN_LEFT, ALIGN_CENTER, and ALIGN_RIGHT. This is only supported on printers that support text and barcode mode (e.g. the cat printer does not).
+Nastavuje zarovnávání textu. Platné hodnoty jsou ALIGN_LEFT, ALIGN_CENTER, a ALIGN_RIGHT. Zarovnávání je podporováno pouze tiskárnami, které podporují tisk textu a čárových kódů (což například kočička není).
 
 `void tpFeed(int iLines)`  
-Feed the paper forward 1 to 255 scan lines (a single pixel line of graphics). A normal line feed defaults to 1/6" which is about 28 pixels.  
-Cat printer support negative also values (-1 to -255). For negative values paper is re-track back and is possible to print twice to one place.
+Vysunutí papíru dopředu o 1 až 255 řádek (řádek jednoho pixelu grafiky). Výchozí vysunutí jedné normální řádky je 1/6 palce, což je 28 pixelů.
+Kočičková tiskárna podporuje také záporné hodnoty (-1 až -255). Pro záporné hodnoty je papír zasunut zpět do tiskárny a je možné na jedno místo tisknout dvakrát.
 
 `int tpGetWidth(void)`  
-Returns the currently connected printer's max width in pixels. If a printer is not connected, it returns 0. The supported values so far are 384 (for 57mm printers) and 576 (for 80mm printers).
+Vrací maximální šířku tisku připojené tiskárny v pixelech. Pokud není připojená žádná tiskárna, vrací 0. Doposud známé hodnoty jsou 384 (pro tiskárny s papírem 57 mm) a 576 (pro tiskárny s papírem 80 mm).
 
 `int tpPrint(char *pString)`  
-Passes a zero terminated C-string to a connected printer that supports ASCII printing. If the string does not exceed 1 line length and does not contain a carriage return, it will sit in the printer's internal buffer until the printer needs to move to the next line. Because the printer prints a scanline of pixels at a time, it can't print a partial line and will wait until the line finishes.  
-Cat printer use software character set. Default character set is ANSI 437, compile time definition CP852_SUPPORT allow switch to character set CP 852 (Latin-2). Software font is 8×8 dots.
+Odešle nulou zakončený C-string do aktuálně připojené tiskárny, která podporuje ASCII tisk. Pokud délka řetězce nepřekročí jednu řádku a neobsahuje znak pro návrat vozíku (/n), zůstane řetězec čekat v interním bufferu tiskárny, dokud se tiskárna nepotřebuje posunout na další řádek. Protože tiskárna tiskne každou mikrořádku najednou, nemůže vytisknout nedokončenou řádku a čekat na její dokončení.  
+Kočičková tiskárna používá tabulku znaků v programu. Výchozí znaková sada je ANSI 437, ale při překladu lze použít přepínač CP852_SUPPORT, který umožní používat znakovou sadu CP 852 (Latin-2). Font má velikost 8×8 bodů.
 
 `int tpPrintLine(char *pString)`  
-The same as tpPrint(), but adds a carriage return to force the line to print and advance to the next line.
+Stejně jako tpPrint(), jen navíc přidá znak pro návrat vozíku. Takže je řádka rovnou vytištěná a tisk přechází na další řádku.
 
 `int tpPrintCustomText(GFXfont *pFont, int x, char *szMsg)`  
 This function prints a single line of text (C-string) using a custom font in Adafruit_GFX format and advances the line. The x value is the starting pixel column. Any pixels which go beyond the right edge (max printing width) will be truncated.
