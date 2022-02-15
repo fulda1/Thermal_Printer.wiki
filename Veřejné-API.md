@@ -11,7 +11,7 @@ Zahájí BLE vyhledávání (scan) podporovaných zařízení po dobu 5 sekund. 
 Vrací true, pokud nalezne tiskárnu; false, pokud žádnou tiskárnu nenalezne.
 
 `int tpScan(char *szName, int iSeconds)`  
-Zahájí BLE vyhledávání (scan) vyjmenovaného zařízení po dobu iSeconds.  
+Zahájí BLE vyhledávání (scan) vyjmenovaného zařízení po dobu `iSeconds`.  
 Vrací true, pokud nalezne tiskárnu; false, pokud žádnou tiskárnu nenalezne.
 
 `int tpConnect(void)`  
@@ -28,7 +28,7 @@ Vrací true, pokud je aktuálně připojeno k tiskárně; false, pokud není.
 Data přenášená pomocí Bluetooth Low Energy mohou být odesílána s čekáním na potvrzení přijetí (withResponse), nebo bez čekání (withoutResponse). Rozdíl je v tom, že přenos s potvrzováním trvá mnohem déle, protože odesílatel musí čekat na potvrzení každého odeslaného paketu. Některé tiskárny umožňují zpracovávat data tak rychle, jak jsou odesílána a některé ne. Výchozí hodnota je zápis "withResponse". Můžete zadat hodnoty MODE_WITH_RESPONSE nebo MODE_WITHOUT_RESPONSE pro ovládání tohoto chování.
 
 `void tpSetBackBuffer(uint8_t *pBuffer, int iWidth, int iHeight)`  
-Pro vytváření a tisk grafiky, je nutné, definovat prostor v RAM, kde se bude ukládat obrázek před jeho odesláním do tiskárny. Jelikož tiskárna používá 1 bit na pixel, množství paměti není příliš veliké. Tiskárny se šířkou 57 mm mají maximální šířku 384 pixelů, tiskárny se šířkou 80 mm mají maximálně 576 pixelů. Ty se převedou na 48, respektive 72 bajtů. Práce se čtvercovým obrázkem 384x384 pixelů vyžaduje 48x384 = 18432 bajtů RAM. Použijte tuto funkci, aby jste předali buffer, který jste alokovali, aby jste umožnili tisk grafiky. Jelikož poskytujete ukazatel, můžete alokovat tento bufer jak staticky, tak dinamicky. Z pohledu použití knihovny není potřebné vědět tyto informace, ale pokud potřebujete přímý přístup k pixelu. Interně jsou uložené horizontálně s nejvýznamějším bitem (MSB - 0x80) vlevo. Například, pokud máme pixely (0,0),(1,0) a (4,0) (3 pixely na řádce 0) jsou nastaveny, hodnota bajtu na pozici 0 bude 0xC8.
+Pro vytváření a tisk grafiky, je nutné, definovat prostor v RAM, kde se bude ukládat obrázek před jeho odesláním do tiskárny. Jelikož tiskárna používá 1 bit na pixel, množství paměti není příliš veliké. Tiskárny se šířkou 57 mm mají maximální šířku 384 pixelů, tiskárny se šířkou 80 mm mají maximálně 576 pixelů. Ty se převedou na 48, respektive 72 bajtů. Práce se čtvercovým obrázkem 384x384 pixelů vyžaduje 48x384 = 18432 bajtů RAM. Použijte tuto funkci, aby jste předali buffer, který jste alokovali, aby jste umožnili tisk grafiky. Jelikož poskytujete ukazatel, můžete alokovat tento buffer jak staticky, tak dynamicky. Z pohledu použití knihovny není potřebné vědět tyto informace, ale pokud potřebujete přímý přístup k pixelu. Interně jsou uložené horizontálně s nejvýznamnějším bitem (MSB - 0x80) vlevo. Například, pokud máme pixely (0,0),(1,0) a (4,0) (3 pixely na řádce 0) jsou nastaveny, hodnota bajtu na pozici 0 bude 0xC8.
 
 `void tpSetFont(int iFont, int iUnderline, int iDoubleWide, int iDoubleTall, int iEmphasized)`  
 Pro tiskárny, které podporují tisk ASCII textu, tímto příkazem můžete nastavit velikost textu a jeho atributy. iFont může být buď FONT_12x24 nebo FONT_9x17.
@@ -37,7 +37,7 @@ Pro tiskárny, které podporují tisk ASCII textu, tímto příkazem můžete na
 Tisk dvourozměrného (QR) kódu ze zadaného (nulou ukončeného) řetězce. Ne všechny tiskárny podporují tisk čárových kódů. Zarovnávání textu ovlivňuje polohu kódu na papíře.
 
 `void tp1DBarcode(int iType, int iHeight, char *szData, int iTextPos)`  
-Tisk jednorozměrného čárového kódu. Ne všechny tiskárny podporují tisk čárových kódů, a ty které jej podporují nemusí podporovat všechny typy. Čitelný text obsahu čárového kódu může být vytištěn pod kód, nad kód, obojí, nebo vůbec. Ne všechny tiskárny podporují všechny možnosti. Parametr iType specifikuje typ čárového kódu. Může se jednat o tyto typy:  
+Tisk jednorozměrného čárového kódu. Ne všechny tiskárny podporují tisk čárových kódů, a ty které jej podporují nemusí podporovat všechny typy. Čitelný text obsahu čárového kódu může být vytištěn pod kód, nad kód, obojí, nebo vůbec. Ne všechny tiskárny podporují všechny možnosti. Parametr `iType` specifikuje typ čárového kódu. Může se jednat o tyto typy:  
 BARCODE_UPCA  
 BARCODE_UPCE  
 BARCODE_EAN13  
@@ -54,7 +54,7 @@ BARCODE_GS1_DATABAR_LIMITED
 BARCODE_GS1_DATABAR_EXPANDED  
 BARCODE_CODE128_AUTO  
 
-Výška iHeight je počet pixelů, které má kód na výšku. szData ukazuje na nulou zakončený ASCII řetězec, obsahující data k vytištění a nakonec iTextPos může být: BARCODE_TEXT_NONE, BARCODE_TEXT_ABOVE, BARCODE_TEXT_BELOW, BARCODE_TEXT_BOTH.
+Výška `iHeight` je počet pixelů, které má kód na výšku. `szData` ukazuje na nulou zakončený ASCII řetězec, obsahující data k vytištění a nakonec iTextPos může být: BARCODE_TEXT_NONE, BARCODE_TEXT_ABOVE, BARCODE_TEXT_BELOW, BARCODE_TEXT_BOTH.
 
 `void tpAlign(uint8_t ucAlignment)`  
 Nastavuje zarovnávání textu. Platné hodnoty jsou ALIGN_LEFT, ALIGN_CENTER, a ALIGN_RIGHT. Zarovnávání je podporováno pouze tiskárnami, které podporují tisk textu a čárových kódů (což například kočička není).
@@ -74,19 +74,20 @@ Kočičková tiskárna používá tabulku znaků v programu. Výchozí znaková 
 Stejně jako tpPrint(), jen navíc přidá znak pro návrat vozíku. Takže je řádka rovnou vytištěná a tisk přechází na další řádku.
 
 `int tpPrintCustomText(GFXfont *pFont, int x, char *szMsg)`  
-This function prints a single line of text (C-string) using a custom font in Adafruit_GFX format and advances the line. The x value is the starting pixel column. Any pixels which go beyond the right edge (max printing width) will be truncated.
+Tato funkce vytiskne jeden řádek textu (C-string) s použitím vlastního fontu ve formátu Adafruit_GFX a zakončí řádku. Hodnota `x` určuje první pixel sloupce začátku textu. Všechny pixely, které přesahují šířku tisku jsou oříznuty.
 
 `void tpGetStringBox(GFXfont *pFont, char *szMsg, int *width, int *top, int *bottom)`  
-Gets the bounding rectangle of a C-string printed in the given font. Use this with the tpPrintCustomText() function to know how large your string is. The top and bottom values can be (and usually are) negative numbers since this refers to the space above the 'baseline' of the character.
+Vrací ohraničující obdélník kolem C-stringu tištěného zadaným fontem. Používejte tuto šířku pro zjištění, jak velký je váš řetězec před použitím `tpPrintCustomText()`. Hodnoty `top` a `bottom` mohou být (a obvykle jsou) záporná čísla, protože se vztahují k prostoru nad 'základní řádkou' pro znaky.
 
 `int tpDrawCustomText(GFXfont *pFont, int x, int y, char *szMsg)`  
-Like the tpPrintCustomText() function, this draws the text with the given font into a graphics buffer previously specified by tpSetBackBuffer(). The x,y coordinate is the starting point of the text baseline; remember that the text is drawn mostly above the baseline. For example, telling it to draw at 0,0 will result in nearly nothing visible since most of the text will lie above 0.
+Podobně jako `tpPrintCustomText()`. Tato funkce nakreslí text zadaným fontem do grafického bufferu definovaného předem pomocí `tpSetBackBuffer()`. 
+Souřadnice `x`,`y` znamenají výchozí pozici základního řádku textu. Nezapomeňte, že text je většinou nad touto základní řádkou. Například napsat něco na souřadnice 0,0 znamená, že nebude nic vidět, protože text je nad řádkou 0.
 
 `int tpDrawText(int x, int y, char *pString, int iFontSize, int bInvert)`  
-Draws text with one of the built-in fonts into the graphics buffer starting at the given x,y coordinate. For this text, the x,y represents the upper left corner of the bounding box of the fixed sized characters. The font can be specified as FONT_SMALL (8x8) or FONT_LARGE (16x24).
+Namaluje text s použitím jednoho vestavěných fontů do grafického bufferu s počátkem na zadaných souřadnicích `x, y`, které představují levý horní roh hraničního obdélníku. Znaky mají konstantní velikost. Font může být FONT_SMALL (8x8) nebo FONT_LARGE (16x24).
 
 `int tpLoadBMP(uint8_t *pBMP, int bInvert, int iXOffset, int iYOffset)`  
-Loads a Windows format BMP (1-bit per pixel) at the given x,y coordinates. The pointer passed should point to the start of the BMP file data (the BMPHEADER). The invert flag allows you to invert black/white pixels.
+Nahraje Windows bitmapu BMP (1-bit na pixel) na zadané souřadnice `iXOffset`, `iYOffset`. Zadaný ukazatel by měl ukazovat na začátek dat BMP souboru (BMPHEADER). Parametr `bInvert` umožňuje invertovat pixely černobílého obrázku.
 
 `void tpFill(unsigned char ucData)`  
 Fill the graphics buffer with the given byte pattern. Normally you would use this to set all of the bytes to white (0x00).
