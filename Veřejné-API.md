@@ -90,13 +90,13 @@ Namaluje text s použitím jednoho vestavěných fontů do grafického bufferu s
 Nahraje Windows bitmapu BMP (1-bit na pixel) na zadané souřadnice `iXOffset`, `iYOffset`. Zadaný ukazatel by měl ukazovat na začátek dat BMP souboru (BMPHEADER). Parametr `bInvert` umožňuje invertovat pixely černobílého obrázku.
 
 `void tpFill(unsigned char ucData)`  
-Fill the graphics buffer with the given byte pattern. Normally you would use this to set all of the bytes to white (0x00).
+Vyplní grafický buffer vzorem ze zadaného bajtu. Normálně se používá pro nastavení všech bajtů na bílou (0x00).
 
 `int tpSetPixel(int x, int y, uint8_t ucColor)`  
-Set (color 1) or clear (color 0) a single pixel of the graphics buffer.
+Nastaví (`ucColor` = 1) nebo smaže (`ucColor` = 0) jeden pixel grafického bufferu na souřadnicích `x`, `y`.
 
 `void tpDrawLine(int x1, int y1, int x2, int y2, uint8_t ucColor)`  
-Draw a straight line in the graphics buffer of the given color (1 = black, 0 = white).
+Nakreslí rovnou čáru do grafického bufferu zadané barvy (1 = černá, 0 = bílá).
 
 `void tpPrintBuffer(void)`  
 Send the current graphics buffer to the currently connected printer. This will print the entire graphics buffer in a single pass.
