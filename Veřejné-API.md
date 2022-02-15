@@ -99,11 +99,10 @@ Nastaví (`ucColor` = 1) nebo smaže (`ucColor` = 0) jeden pixel grafického buf
 Nakreslí rovnou čáru do grafického bufferu zadané barvy (1 = černá, 0 = bílá).
 
 `void tpPrintBuffer(void)`  
-Send the current graphics buffer to the currently connected printer. This will print the entire graphics buffer in a single pass.
+Odešle aktuální grafický buffer na aktuálně připojenou tiskárnu. Vytiskne celý grafický buffer na jeden průchod.
 
 `void tpWriteRawData(uint8_t *pData, int iLen)`  
-Send your own raw data directly to the connected printer. Useful for experimenting with unique functions on your particular device.
+Odešle hrubá data přímo na připojenou tiskárnu. Použitelné pro experimentování se speciálními funkcemi vaší tiskárny.
 
 `void tpSetEnergy(int iEnergy);`  
-Set energy used for printing. Bigger energy mean slower print with nice contrast, lower energy mean faster print with poor contrast. Values 2000 to 5000 mean fast less quality print; values about 6000 mean normal quality; values 8000+ mean nice, but slower print.  
-Not all printers support this command. Tested on cat printer.
+Nastaví množství energie pro tisk. Větší energie znamená pomalejší tisk s krásným kontrastem, nižší energie znamená rychlejší tisk s horším kontrastem. Hodnoty mezi 2000 až 5000 znamenají rychlejší tisk s nižší kvalitou; hodnoty okolo 6000 znamenají běžnou kvalitu; hodnoty větší než 8000 znamenají krásnější, pomaleji tištěné obrázky. Dostupné pro kočičkové tiskárny.
